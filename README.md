@@ -2,6 +2,8 @@
 <p align="center"><b>Tune your LS in the garage. One-time price. No per-vehicle credits.</b></p>
 <p align="center">Gen III (P01/P59), Gen IV E38 and E67 tune editing with checksum-verified export.<br>Datalogs, an offline assistant and your own manuals library.<br>Sold by FPHOLDINGS LLC.</p>
 
+<p align="center"><img src="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/hero-x-post.png" alt="LS Tuner Retail: tune your LS in the garage. Gen III (P01/P59) + Gen IV E38 and E67 editing with checksum-verified export." width="100%"></p>
+
 **Intro price: $49.99 for the first 50 lifetime keys, then $69.99.** One time. No subscription.
 
 [**Buy now: $49.99 (first 50)**](https://buy.stripe.com/5kQfZ96f7enmdlneIR9fW04) &nbsp;|&nbsp; [**After the first 50: $69.99**](https://buy.stripe.com/8x2bIT6f7frqftvdEN9fW05)
@@ -20,6 +22,28 @@ Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Re
 2. Install Python 3.11 or newer from python.org (tick **Add python.exe to PATH**).
 3. Double-click **Run-LS-Tuner.bat**. The first run creates a private environment and installs dependencies (internet needed once); after that it starts straight away.
 4. The launcher isn't code-signed, so Windows SmartScreen may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+
+## Screenshots
+
+*Demo mode with demo files shown.*
+
+![Datalogs: review a drive log with charts and channel stats](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-01-datalogs.png)
+*Datalogs: review a drive log with charts and channel stats.*
+
+![Tune tables: B0101 Main VE Table in the 3D surface view](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-02-tune-table-3d.png)
+*Tune tables: the B0101 Main VE Table in the 3D surface view.*
+
+![Tune tables: the same table in the grid view](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-03-tune-table-grid.png)
+*Tune tables: the grid view.*
+
+![Staged changes: every edit waits for your approval with a reason on record](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-04-staged-changes.png)
+*Staged changes: every edit waits for your approval, with a reason on record.*
+
+![Verify Checksums: all 8 Gen III P59 segment checksums Good](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-05-verify-checksums.png)
+*Verify Checksums: all 8 Gen III P59 segment checksums Good.*
+
+![Assistant and manuals: offline answers from your tune, logs and manuals](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-06-assistant-manuals.png)
+*Assistant and manuals: offline answers from your tune, logs and your own manuals.*
 
 ## What you get
 
@@ -45,6 +69,7 @@ Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Re
 
 - Tune editing and export need no adapter at all.
 - Live data and trouble codes (Gen III only) need a compatible OBDX-family J1850 VPW interface. Generic ELM327/STN clones, J2534 and Wi-Fi adapters aren't supported.
+- **Adapter support:** live data currently works on Gen III with OBDX adapters only. We are looking into support for more adapters and cables (dongles).
 - Gen IV (E38/E67): editing and checksum-verified export only. Gen IV live logging and in-app flashing are off in this release; write the exported file with the tool you already use.
 - LS Tuner is software only; you supply or build the interface hardware. See `docs/supported-interfaces.md` in the zip.
 
