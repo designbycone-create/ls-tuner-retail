@@ -1,101 +1,67 @@
-# LS Tuner Retail
+<h1 align="center">LS Tuner Retail</h1>
+<p align="center"><b>Tune your LS in the garage. One-time price. No per-vehicle credits.</b></p>
+<p align="center">Gen III (P01/P59), Gen IV E38 and E67 tune editing with checksum-verified export.<br>Datalogs, an offline assistant and your own manuals library.<br>Sold by FPHOLDINGS LLC.</p>
 
-Tune your LS in your own garage. One price. No credits.
+**Intro price: $49.99 for the first 50 lifetime keys, then $69.99.** One time. No subscription.
 
-**Gen III (P01/P59) + Gen IV E38** at launch. **E67 coming soon** (price rises when it lands).
-
-## Buy
-
-- **$39.99 lifetime** for the first 50 buyers: https://buy.stripe.com/4gM28j32V932ftvasB9fW02
-- **$59.99 lifetime** after that: https://buy.stripe.com/cNi5kveLDfrq0yB8kt9fW03
-- One-time purchase. No subscription. No per-vehicle credits.
-- After payment you get an offline **LST1-** license key (up to 3 PCs). Activation never phones home.
+[**Buy now: $49.99 (first 50)**](https://buy.stripe.com/5kQfZ96f7enmdlneIR9fW04) &nbsp;|&nbsp; [**After the first 50: $69.99**](https://buy.stripe.com/8x2bIT6f7frqftvdEN9fW05)
 
 ## Download
 
-- **Retail zip (commit `43c4cf9`):** https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip
-- **SHA-256:** `4e9446bb267665e7db8af4633c7f05438c70c1df17e87522f106327fc1cee265`
-- Verify: `sha256sum LS-Tuner-Retail-43c4cf9-src.zip`
+- **Retail zip:** [LS-Tuner-Retail-ec86e52-src.zip](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip) (about 465 KB)
+- **SHA-256:** `4360cb366e12246bed2ab65f0f82d4fe58e52d717499332c651a5a7410581421`
+- **Bench harness guide (PDF, also inside the zip):** [bench-harness-guide.pdf](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/bench-harness-guide.pdf)
 
-Try **demo mode** first (view tunes/logs, Assistant, manuals). Your key unlocks export.
+Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Retail-ec86e52-src.zip -Algorithm SHA256`
 
-## What's in the build
+## Install (Windows)
 
-- Open / browse / edit tunes (grid + 3D)
-- Staged changes with your approval before anything is written
-- Exports always create a new file and back up the original
-- Built-in **Gen III** checksums + Verify Checksums tool
-- **E38:** view and stage edits today; **E38 export unlocks in a free update** once checksum verification on real reads completes
-- Datalog review alongside your tune
-- Offline tuning assistant (no account, no API key, no credits)
-- Manuals library (PDF/folders) with citations
-- DoD/AFM delete + cam-swap guidance for E38
-- XDF builder (TunerPro definitions): **in the works**
-- Works offline after activation
+1. Download and unzip the Retail zip anywhere.
+2. Install Python 3.11 or newer from python.org (tick **Add python.exe to PATH**).
+3. Double-click **Run-LS-Tuner.bat**. The first run creates a private environment and installs dependencies (internet needed once); after that it starts straight away.
+4. The launcher isn't code-signed, so Windows SmartScreen may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+
+## What you get
+
+- **Gen III (P01/P59), E38 and E67 tune editing.** Open tunes and datalogs, browse tables in grid and 3D, and stage changes for your approval. Exports always create a new file and keep a backup of the original.
+- **Checksum-verified export.** Correct segment checksums are written on export, and a Verify Checksums tool checks any P01/P59, E38 or E67 .bin. No outside checksum tool.
+- **TunerPro XDF export and import.** Generate XDF from BIN, Import XDF, Export XDF. On E38/E67 the export is *auto-found, unverified*: tables carry an [UNVERIFIED] label until you confirm them with the gated "Mark verified" step. TunerPro will not fix E38/E67/P59 checksums, so run the edited BIN through LS Tuner's checksum fix before flashing.
+- **Live data and trouble codes (Gen III only)** with a compatible OBDX-family J1850 VPW interface, including freeze frame and a confirmed code clear.
+- **Offline assistant.** No account, no API key, no credits. Answers from your tune, logs and manuals.
+- **Manuals library.** Add PDF, TXT or MD files, or link a folder. Search with page citations.
+- **DoD/AFM delete and cam-swap notes** built in.
+- **Bench harness guide (PDF).** Build a bench harness for Gen III and Gen IV ECMs from junkyard parts.
+
+## Safety for first-timers
+
+- Nothing writes until you approve it. Every edit is staged as a proposal with a reason on record.
+- Two-tier guardrails: street changes pass, bigger moves need a typed expert override, anything past the limit is refused. Critical tables (cranking and start-up) are locked behind an unlock phrase.
+- Export refuses a base file that already has bad checksums, and checks your original hasn't changed since you staged the edits.
+- Never overwrites: exports go to a new file, a backup of the original is saved, the new file is re-read to confirm only approved bytes changed, and every export gets a manifest and a tamper-evident audit log.
+- Live-data logger sends read requests only; programming and security-access commands are refused.
+- Honest warning: on E38/E67 the 16-bit CVN word is preserved, not recomputed, so some tools show a CVN warning after an edit. The segment checksums the ECM checks are correct.
+
+## Compatibility
+
+- Tune editing and export need no adapter at all.
+- Live data and trouble codes (Gen III only) need a compatible OBDX-family J1850 VPW interface. Generic ELM327/STN clones, J2534 and Wi-Fi adapters aren't supported.
+- Gen IV (E38/E67): editing and checksum-verified export only. Gen IV live logging and in-app flashing are off in this release; write the exported file with the tool you already use.
+- LS Tuner is software only; you supply or build the interface hardware. See `docs/supported-interfaces.md` in the zip.
+
+## Demo mode and licensing
+
+Until you enter a key, Retail runs in demo mode: view tunes and logs, stage changes, use the assistant and manuals. Export unlocks with your license key. After checkout you land on a page with your key; paste it under **Help > Activate License...**. Activation is offline, bound to your machine, and works on up to 3 PCs.
+
+## FAQ
+
+**Is there a per-vehicle credit?** No. One key, one price.
+**Does the assistant need internet or an API key?** No. It runs locally.
+**Will my cheap ELM327 dongle work?** No, see Compatibility.
+**Can I flash my PCM from LS Tuner Retail?** Not in this release.
 
 ## Support
 
 matt.fosheeholdings@gmail.com
 
-License delivery: https://ls-tuner-licensing.matt-fosheeholdings.workers.dev
-
 ---
-
-<!-- Paste into the README of the PUBLIC Releases repo. Retail installers/zips only; never the source. -->
-
-<h1 align="center">LS Tuner Retail</h1>
-<p align="center"><b>Tune your LS in the garage. One-time price. No per-vehicle credits.</b></p>
-<p align="center">Gen III (P59/P01) + E38 supported, E67 coming soon.<br>Editing, datalogs, an offline assistant and your own manuals library.<br>Sold by Foshee Property Holdings LLC.</p>
-
-<p align="center">
-  <img src="screenshots/repo-02-tune-tables-ve-table.png" alt="LS Tuner Retail: tune tables with the VE table and a DEMO MODE banner" width="900">
-</p>
-
-**Intro price: $39.99 for the first 50 lifetime keys, then $59.99.** One time. No subscription. The intro price rises as more ECMs are added.
-
-[**Buy a license**](https://buy.stripe.com/4gM28j32V932ftvasB9fW02) &nbsp;|&nbsp; [**Download the latest zip**](../../releases/latest)
-
-## What you get today
-
-- **Gen III (P59/P01) + E38 tune editing. E67 coming soon.** Open tunes and datalogs, browse tables in grid and 3D, and stage changes for your approval. Exports always create a new file and keep a backup of the original.
-- **Our own Gen III checksums.** Correct checksums are written on export, and a Verify checksums tool checks any P01/P59 .bin. No outside checksum tool.
-- **Offline assistant.** No account, no API key, no credits. Uses a local AI model if you install one, or built-in analysis from your tune, logs and manuals.
-- **Manuals library.** Add PDF, TXT or MD files, or link a folder. Search with citations.
-- **DoD/AFM delete and cam-swap notes.** Built-in knowledge base for the Gen IV E38 side.
-
-## Not ready yet
-
-- **PCM read/flash from inside LS Tuner.** Our own clean-room flasher is still in bench testing. For now, export the finished tune and write it with the tool you already use.
-- **E38 flashing and E67 support.** Gen IV checksums are still being verified on real reads, so we're not offering Gen IV flash yet. E67 is coming soon.
-
-## Screenshots
-
-| | |
-|---|---|
-| ![Datalogs](screenshots/repo-01-main-window-datalogs-demo-banner.png) | ![Tune tables](screenshots/repo-02-tune-tables-ve-table.png) |
-| Datalogs, with the Retail badge and demo banner | Tune tables (VE table) |
-| ![Staged changes](screenshots/repo-03-staged-changes.png) | ![Assistant and Manuals](screenshots/repo-05-assistant-and-manuals.png) |
-| Staged changes: approve before anything is exported | Offline assistant and Manuals & Docs |
-| ![Verify checksums](screenshots/repo-04-verify-checksums.png) | ![Flash tab](screenshots/repo-06-flash-tab-clean-room-not-enabled.png) |
-| Verify checksums (Gen III, 8/8 good) | Read/Flash tab: clean-room flasher not enabled yet |
-
-## Demo mode and licensing
-
-Until you enter a key, Retail runs in demo mode: view tunes and logs, stage changes, use the assistant and manuals. Exporting and flashing unlock with your license key. The key is checked offline and is bound to your machine after activation. Activate under **Help > Activate License...**.
-
-## Install
-
-1. Download the zip from the [latest release](../../releases/latest).
-2. Unzip it anywhere and run **LS-Tuner-Retail.exe**.
-3. Windows may show "Windows protected your PC" because this isn't signed with a paid certificate. Click **More info**, then **Run anyway**.
-4. Optional: verify the zip's SHA-256 against the value on the release page.
-
-## FAQ
-
-**Is there a per-vehicle credit?** No. One key, one price.
-**Does the assistant need internet or an API key?** No. It runs locally. Cloud answers are off unless you turn them on yourself.
-**Can I flash my PCM from LS Tuner Retail today?** Not yet. See "Not ready yet" above.
-
----
-LS Tuner Retail © Foshee Property Holdings LLC. HP Tuners and EFILive are trademarks of their respective owners.
-
+LS Tuner Retail © FPHOLDINGS LLC.
