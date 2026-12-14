@@ -10,11 +10,11 @@
 
 ## Download
 
-- **Retail zip:** [LS-Tuner-Retail-ec86e52-src.zip](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip) (about 465 KB)
-- **SHA-256:** `4360cb366e12246bed2ab65f0f82d4fe58e52d717499332c651a5a7410581421`
+- **Retail zip:** [LS-Tuner-Retail-c879ed6-src.zip](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip) (about 470 KB)
+- **SHA-256:** `7216711c29f9568cd58fd645a1ee167ddfa90f363bc1b193817cf73bbc58bd64`
 - **Bench harness guide (PDF, also inside the zip):** [bench-harness-guide.pdf](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/bench-harness-guide.pdf)
 
-Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Retail-ec86e52-src.zip -Algorithm SHA256`
+Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Retail-c879ed6-src.zip -Algorithm SHA256`
 
 ## Install (Windows)
 
@@ -52,6 +52,7 @@ Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Re
 - **TunerPro XDF export and import.** Generate XDF from BIN, Import XDF, Export XDF. On E38/E67 the export is *auto-found, unverified*: tables carry an [UNVERIFIED] label until you confirm them with the gated "Mark verified" step. TunerPro will not fix E38/E67/P59 checksums, so run the edited BIN through LS Tuner's checksum fix before flashing.
 - **Live data and trouble codes (Gen III only)** with a compatible OBDX-family J1850 VPW interface, including freeze frame and a confirmed code clear.
 - **Offline assistant.** No account, no API key, no credits. Answers from your tune, logs and manuals.
+- **Optional one-click AI setup.** The assistant works offline from the start. For smarter answers, click **Set up AI** in the Assistant tab: it picks a model that fits your PC, then downloads (about 1-5 GB, once), installs and starts it for you. Nothing downloads until you click.
 - **Manuals library.** Add PDF, TXT or MD files, or link a folder. Search with page citations.
 - **DoD/AFM delete and cam-swap notes** built in.
 - **Bench harness guide (PDF).** Build a bench harness for Gen III and Gen IV ECMs from junkyard parts.
