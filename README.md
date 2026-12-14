@@ -83,7 +83,17 @@ Until you enter a key, Retail runs in demo mode: view tunes and logs, stage chan
 **Is there a per-vehicle credit?** No. One key, one price.
 **Does the assistant need internet or an API key?** No. It runs locally.
 **Will my cheap ELM327 dongle work?** No, see Compatibility.
-**Can I flash my PCM from LS Tuner Retail?** Not yet. Built-in flashing for 1999–2006 Gen III PCMs (P01/P59) is in development and will ship as a free update to everyone who has a license, once it passes bench testing on real PCMs. Until then, export your checksum-verified file and flash it with the tool you already use.
+**Can I flash my PCM from LS Tuner Retail?** Not yet. Built-in flashing for 1999–2006 Gen III PCMs (P01/P59) is in development and will ship as a free update to everyone who has a license, once it passes bench testing on real PCMs. Until then, export your checksum-verified file and flash it with the tool you already use. Tuning and flashing are done at your own risk; see [Disclaimer and Limitation of Liability](#disclaimer-and-limitation-of-liability).
+
+## Disclaimer and Limitation of Liability
+
+- **As is.** LS Tuner Retail is provided "as is" and "as available," without warranties of any kind, express or implied, including but not limited to the implied warranties of merchantability, fitness for a particular purpose and non-infringement.
+- **Use at your own risk.** Tuning and flashing carry inherent risk. Any tuning, editing, export or flashing you do is done entirely at your own risk.
+- **No liability for damage.** To the fullest extent permitted by law, FPHOLDINGS LLC is not liable for any bricked or damaged PCM or ECM, any engine, transmission or other vehicle damage, lost or corrupted data, downtime, or any direct, indirect, incidental, special or consequential damages arising out of or related to the software or its use. This includes, without limitation, damage resulting from power loss, low battery voltage, cables or adapters, incorrect or modified files, interrupted flashes, user error, or any other factor outside the software.
+- **Limit of liability.** To the fullest extent permitted by law, the total liability of FPHOLDINGS LLC for any claim relating to the software is limited to the amount you paid for your license.
+- **Your responsibilities.** You are responsible for always keeping a backup of your original file, for complying with all emissions and other applicable laws, and for using modifications only where legal (for example, off-road or competition use where required).
+- **Agreement.** By downloading, activating or using the software, you agree to these terms.
+- Some jurisdictions do not allow certain warranty exclusions or limitations of liability, so some of the above may not apply to you.
 
 ## Support
 
