@@ -71,7 +71,7 @@ Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Re
 - Tune editing and export need no adapter at all.
 - Live data and trouble codes (Gen III only) need a compatible OBDX-family J1850 VPW interface. Generic ELM327/STN clones, J2534 and Wi-Fi adapters aren't supported.
 - **Adapter support:** live data currently works on Gen III with OBDX adapters only. We are looking into support for more adapters and cables (dongles).
-- Gen IV (E38/E67): editing and checksum-verified export only. Gen IV live logging is off in this release. Built-in flashing is in development for Gen III (P01/P59) and will ship as a free update; Gen IV flashing is planned after Gen III. Until then, write the exported file with the tool you already use.
+- Gen IV (E38/E67): editing and checksum-verified export only. Gen IV live logging is off in this release. In-app PCM flashing (Gen III P01/P59 first, then Gen IV E38/E67) is in active development, with our own clean-room flashing code. A bug fix to the flashing code is in progress: reading a full backup now works on a bench test module, and writing is still being bench-tested. Flashing is not enabled in the current release. Until it ships, write the exported file with the tool you already use.
 - LS Tuner is software only; you supply or build the interface hardware. See `docs/supported-interfaces.md` in the zip.
 
 ## Demo mode and licensing
@@ -83,7 +83,7 @@ Until you enter a key, Retail runs in demo mode: view tunes and logs, stage chan
 **Is there a per-vehicle credit?** No. One key, one price.
 **Does the assistant need internet or an API key?** No. It runs locally.
 **Will my cheap ELM327 dongle work?** No, see Compatibility.
-**Can I flash my PCM from LS Tuner Retail?** Not yet. Built-in flashing for 1999–2006 Gen III PCMs (P01/P59) is in development and will ship as a free update to everyone who has a license, once it passes bench testing on real PCMs. Until then, export your checksum-verified file and flash it with the tool you already use. Tuning and flashing are done at your own risk; see [Disclaimer and Limitation of Liability](#disclaimer-and-limitation-of-liability).
+**Can I flash my PCM from LS Tuner Retail?** Not yet. In-app PCM flashing (Gen III P01/P59 first, then Gen IV E38/E67) is in active development, with our own clean-room flashing code. A bug fix to the flashing code is in progress: reading a full backup now works on a bench test module, and writing is still being bench-tested. Flashing is not enabled in the current release. Until it ships, export your checksum-verified file and flash it with the tool you already use. Tuning and flashing are done at your own risk; see [Disclaimer and Limitation of Liability](#disclaimer-and-limitation-of-liability).
 
 ## Disclaimer and Limitation of Liability
 
