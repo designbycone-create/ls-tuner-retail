@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you | LS Tuner Retail</title>
+<meta name="description" content="Thank you for your purchase of LS Tuner Retail.">
+<link rel="canonical" href="https://designbycone-create.github.io/ls-tuner-retail/thanks.html">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QJT0CD4JV7"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-QJT0CD4JV7');
+</script>
+</head>
+<body>
+<main class="narrow">
+<h1>Thank you</h1>
+<p id="msg">Thanks for buying LS Tuner Retail. We're taking you to your license key now.</p>
+<p><a class="btn" id="keylink" href="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/success">Get your license key</a></p>
+<p class="small">If you aren't taken there within a few seconds, click the button above. Your key is on that page; paste it under Help &gt; Activate License... in the app. Questions: <a href="mailto:matt.fosheeholdings@gmail.com">matt.fosheeholdings@gmail.com</a></p>
+<noscript><p>JavaScript is off. Use the button above to reach your license key page.</p></noscript>
+</main>
+<footer><p>LS Tuner Retail &copy; FPHOLDINGS LLC. Support: <a href="mailto:matt.fosheeholdings@gmail.com">matt.fosheeholdings@gmail.com</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="https://github.com/designbycone-create/ls-tuner-retail">GitHub</a></p></footer>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var sid=p.get('session_id')||'';
+  var tier=p.get('tier')==='regular'?'regular':'intro';
+  var value=tier==='regular'?69.99:49.99;
+  var ok=/^cs_live_[A-Za-z0-9]+$/.test(sid);
+  var dest='https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/success'+(sid?'?session_id='+encodeURIComponent(sid):'');
+  document.getElementById('keylink').href=dest;
+  var go=function(){location.replace(dest);};
+  if(!sid){document.getElementById('msg').textContent='Thanks for stopping by. If you bought LS Tuner Retail, use the button below to get your license key.';return;}
+  var key='ga_purchase_'+sid, done=false;
+  try{done=!!localStorage.getItem(key);}catch(e){}
+  if(ok&&!done){
+    try{localStorage.setItem(key,'1');}catch(e){}
+    gtag('event','purchase',{transaction_id:sid,value:value,currency:'USD',items:[{item_id:'ls-tuner-retail-'+tier,item_name:'LS Tuner Retail',price:value,quantity:1}],event_callback:go,event_timeout:2000});
+    setTimeout(go,2500);
+  } else {setTimeout(go,300);}
+})();
+</script>
+</body>
+</html>

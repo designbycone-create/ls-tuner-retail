@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LS Tuner Retail: tune your LS in the garage</title>
+<meta name="description" content="Gen III (P01/P59), Gen IV E38 and E67 tune editing with checksum-verified export. Datalogs, an offline assistant and your own manuals library. One-time price, no per-vehicle credits.">
+<link rel="canonical" href="https://designbycone-create.github.io/ls-tuner-retail/">
+<link rel="stylesheet" href="style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QJT0CD4JV7"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-QJT0CD4JV7');
+</script>
+</head>
+<body>
+<header class="hero">
+<h1>LS Tuner Retail</h1>
+<p class="tag">Tune your LS in the garage. One-time price. No per-vehicle credits.</p>
+<p>Gen III (P01/P59), Gen IV E38 and E67 tune editing with checksum-verified export.<br>Datalogs, an offline assistant and your own manuals library.<br>Sold by FPHOLDINGS LLC.</p>
+<img src="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/hero-x-post.png" alt="LS Tuner Retail: tune your LS in the garage. Gen III (P01/P59) + Gen IV E38 and E67 editing with checksum-verified export." width="1200">
+</header>
+<main>
+<section id="buy">
+<h2>Intro price: $49.99 for the first 50 lifetime keys, then $69.99</h2>
+<p>One time. No subscription.</p>
+<p class="buttons">
+<a class="btn" id="buy-intro" data-track="buy_click" data-tier="intro" data-value="49.99" href="https://buy.stripe.com/5kQfZ96f7enmdlneIR9fW04">Buy now: $49.99 (first 50)</a>
+<a class="btn alt" id="buy-regular" data-track="buy_click" data-tier="regular" data-value="69.99" href="https://buy.stripe.com/8x2bIT6f7frqftvdEN9fW05">After the first 50: $69.99</a>
+</p>
+<p class="small">Checkout is handled by Stripe. After payment you land on a page with your license key.</p>
+</section>
+<section id="download">
+<h2>Download</h2>
+<ul>
+<li><b>Retail zip:</b> <a data-track="download_click" data-file="retail_zip" href="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip">LS-Tuner-Retail-c879ed6-src.zip</a> (about 470 KB)</li>
+<li><b>SHA-256:</b> <code>7216711c29f9568cd58fd645a1ee167ddfa90f363bc1b193817cf73bbc58bd64</code></li>
+<li><b>Bench harness guide (PDF, also inside the zip):</b> <a data-track="download_click" data-file="harness_guide_pdf" href="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/bench-harness-guide.pdf">bench-harness-guide.pdf</a></li>
+</ul>
+<p>Verify the zip before you run it (Windows PowerShell): <code>Get-FileHash LS-Tuner-Retail-c879ed6-src.zip -Algorithm SHA256</code></p>
+<p>The app runs in demo mode until you enter a license key.</p>
+</section>
+<section id="install">
+<h2>Install (Windows)</h2>
+<ol>
+<li>Download and unzip the Retail zip anywhere.</li>
+<li>Install Python 3.11 or newer from python.org (tick <b>Add python.exe to PATH</b>).</li>
+<li>Double-click <b>Run-LS-Tuner.bat</b>. The first run creates a private environment and installs dependencies (internet needed once); after that it starts straight away.</li>
+<li>The launcher isn't code-signed, so Windows SmartScreen may show "Windows protected your PC". Click <b>More info</b>, then <b>Run anyway</b>.</li>
+</ol>
+</section>
+<section id="screenshots">
+<h2>Screenshots</h2>
+<p class="small">Demo mode with demo files shown.</p>
+<figure><img loading="lazy" src="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-01-datalogs.png" alt="Datalogs: review a drive log with charts and channel stats"><figcaption>Datalogs: review a drive log with charts and channel stats.</figcaption></figure>
+<figure><img loading="lazy" src="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-02-tune-table-3d.png" alt="Tune tables: B0101 Main VE Table in the 3D surface view"><figcaption>Tune tables: the B0101 Main VE Table in the 3D surface view.</figcaption></figure>
+<figure><img loading="lazy" src="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-03-tune-table-grid.png" alt="Tune tables: the same table in the grid view"><figcaption>Tune tables: the grid view.</figcaption></figure>
+<figure><img loading="lazy" src="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-04-staged-changes.png" alt="Staged changes: every edit waits for your approval with a reason on record"><figcaption>Staged changes: every edit waits for your approval, with a reason on record.</figcaption></figure>
+<figure><img loading="lazy" src="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-05-verify-checksums.png" alt="Verify Checksums: all 8 Gen III P59 segment checksums Good"><figcaption>Verify Checksums: all 8 Gen III P59 segment checksums Good.</figcaption></figure>
+<figure><img loading="lazy" src="https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/img/screenshot-06-assistant-manuals.png" alt="Assistant and manuals: offline answers from your tune, logs and manuals"><figcaption>Assistant and manuals: offline answers from your tune, logs and your own manuals.</figcaption></figure>
+</section>
+<section id="features">
+<h2>What you get</h2>
+<ul>
+<li><b>Gen III (P01/P59), E38 and E67 tune editing.</b> Open tunes and datalogs, browse tables in grid and 3D, and stage changes for your approval. Exports always create a new file and keep a backup of the original.</li>
+<li><b>Checksum-verified export.</b> Correct segment checksums are written on export, and a Verify Checksums tool checks any P01/P59, E38 or E67 .bin. No outside checksum tool.</li>
+<li><b>TunerPro XDF export and import.</b> Generate XDF from BIN, Import XDF, Export XDF. On E38/E67 the export is <i>auto-found, unverified</i>: tables carry an [UNVERIFIED] label until you confirm them with the gated "Mark verified" step. TunerPro will not fix E38/E67/P59 checksums, so run the edited BIN through LS Tuner's checksum fix before flashing.</li>
+<li><b>Live data and trouble codes (Gen III only)</b> with a compatible OBDX-family J1850 VPW interface, including freeze frame and a confirmed code clear.</li>
+<li><b>Offline assistant.</b> No account, no API key, no credits. Answers from your tune, logs and manuals.</li>
+<li><b>Optional one-click AI setup.</b> The assistant works offline from the start. For smarter answers, click <b>Set up AI</b> in the Assistant tab: it picks a model that fits your PC, then downloads (about 1-5 GB, once), installs and starts it for you. Nothing downloads until you click.</li>
+<li><b>Manuals library.</b> Add PDF, TXT or MD files, or link a folder. Search with page citations.</li>
+<li><b>DoD/AFM delete and cam-swap notes</b> built in.</li>
+<li><b>Bench harness guide (PDF).</b> Build a bench harness for Gen III and Gen IV ECMs from junkyard parts.</li>
+</ul>
+</section>
+<section id="safety">
+<h2>Safety for first-timers</h2>
+<ul>
+<li>Nothing writes until you approve it. Every edit is staged as a proposal with a reason on record.</li>
+<li>Two-tier guardrails: street changes pass, bigger moves need a typed expert override, anything past the limit is refused. Critical tables (cranking and start-up) are locked behind an unlock phrase.</li>
+<li>Export refuses a base file that already has bad checksums, and checks your original hasn't changed since you staged the edits.</li>
+<li>Never overwrites: exports go to a new file, a backup of the original is saved, the new file is re-read to confirm only approved bytes changed, and every export gets a manifest and a tamper-evident audit log.</li>
+<li>Live-data logger sends read requests only; programming and security-access commands are refused.</li>
+<li>Honest warning: on E38/E67 the 16-bit CVN word is preserved, not recomputed, so some tools show a CVN warning after an edit. The segment checksums the ECM checks are correct.</li>
+</ul>
+</section>
+<section id="compatibility">
+<h2>Compatibility</h2>
+<ul>
+<li>Tune editing and export need no adapter at all.</li>
+<li>Live data and trouble codes (Gen III only) need a compatible OBDX-family J1850 VPW interface. Generic ELM327/STN clones, J2534 and Wi-Fi adapters aren't supported.</li>
+<li><b>Adapter support:</b> live data currently works on Gen III with OBDX adapters only. We are looking into support for more adapters and cables (dongles).</li>
+<li>Gen IV (E38/E67): editing and checksum-verified export only. Gen IV live logging is off in this release. In-app PCM flashing (Gen III P01/P59 first, then Gen IV E38/E67) is in active development, with our own clean-room flashing code. A bug fix to the flashing code is in progress: reading a full backup now works on a bench test module, and writing is still being bench-tested. Flashing is not enabled in the current release. Until it ships, write the exported file with the tool you already use.</li>
+<li>LS Tuner is software only; you supply or build the interface hardware. See <code>docs/supported-interfaces.md</code> in the zip.</li>
+</ul>
+</section>
+<section id="licensing">
+<h2>Demo mode and licensing</h2>
+<p>Until you enter a key, Retail runs in demo mode: view tunes and logs, stage changes, use the assistant and manuals. Export unlocks with your license key. After checkout you land on a page with your key; paste it under <b>Help &gt; Activate License...</b>. Activation is offline, bound to your machine, and works on up to 3 PCs.</p>
+</section>
+<section id="faq">
+<h2>FAQ</h2>
+<p><b>Is there a per-vehicle credit?</b> No. One key, one price.</p>
+<p><b>Does the assistant need internet or an API key?</b> No. It runs locally.</p>
+<p><b>Will my cheap ELM327 dongle work?</b> No, see Compatibility.</p>
+<p><b>Can I flash my PCM from LS Tuner Retail?</b> Not yet. In-app PCM flashing (Gen III P01/P59 first, then Gen IV E38/E67) is in active development, with our own clean-room flashing code. A bug fix to the flashing code is in progress: reading a full backup now works on a bench test module, and writing is still being bench-tested. Flashing is not enabled in the current release. Until it ships, write the exported file with the tool you already use. Tuning and flashing are done at your own risk; see the <a href="#disclaimer">Disclaimer and Limitation of Liability</a>.</p>
+</section>
+<section id="disclaimer">
+<h2>Disclaimer and Limitation of Liability</h2>
+<ul>
+<li><b>As is.</b> LS Tuner Retail is provided "as is" and "as available," without warranties of any kind, express or implied, including but not limited to the implied warranties of merchantability, fitness for a particular purpose and non-infringement.</li>
+<li><b>Use at your own risk.</b> Tuning and flashing carry inherent risk. Any tuning, editing, export or flashing you do is done entirely at your own risk.</li>
+<li><b>No liability for damage.</b> To the fullest extent permitted by law, FPHOLDINGS LLC is not liable for any bricked or damaged PCM or ECM, any engine, transmission or other vehicle damage, lost or corrupted data, downtime, or any direct, indirect, incidental, special or consequential damages arising out of or related to the software or its use. This includes, without limitation, damage resulting from power loss, low battery voltage, cables or adapters, incorrect or modified files, interrupted flashes, user error, or any other factor outside the software.</li>
+<li><b>Limit of liability.</b> To the fullest extent permitted by law, the total liability of FPHOLDINGS LLC for any claim relating to the software is limited to the amount you paid for your license.</li>
+<li><b>Your responsibilities.</b> You are responsible for always keeping a backup of your original file, for complying with all emissions and other applicable laws, and for using modifications only where legal (for example, off-road or competition use where required).</li>
+<li><b>Agreement.</b> By downloading, activating or using the software, you agree to these terms.</li>
+<li>Some jurisdictions do not allow certain warranty exclusions or limitations of liability, so some of the above may not apply to you.</li>
+</ul>
+</section>
+<section id="support"><h2>Support</h2><p><a href="mailto:matt.fosheeholdings@gmail.com">matt.fosheeholdings@gmail.com</a></p></section>
+</main>
+<footer><p>LS Tuner Retail &copy; FPHOLDINGS LLC. Support: <a href="mailto:matt.fosheeholdings@gmail.com">matt.fosheeholdings@gmail.com</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="https://github.com/designbycone-create/ls-tuner-retail">GitHub</a></p></footer>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-track]');if(!a)return;
+  var t=a.getAttribute('data-track');
+  if(t==='buy_click'){gtag('event','buy_click',{tier:a.getAttribute('data-tier'),value:parseFloat(a.getAttribute('data-value')),currency:'USD',link_url:a.href,transport_type:'beacon'});
+    gtag('event','begin_checkout',{currency:'USD',value:parseFloat(a.getAttribute('data-value')),items:[{item_id:'ls-tuner-retail-'+a.getAttribute('data-tier'),item_name:'LS Tuner Retail',price:parseFloat(a.getAttribute('data-value')),quantity:1}],transport_type:'beacon'});}
+  else if(t==='download_click'){gtag('event','download_click',{file:a.getAttribute('data-file'),link_url:a.href,transport_type:'beacon'});}
+},true);
+</script>
+</body>
+</html>

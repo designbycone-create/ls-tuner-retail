@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ls-tuner-retail/thanks.html
+
+Sitemap: https://designbycone-create.github.io/ls-tuner-retail/sitemap.xml
