@@ -1,6 +1,6 @@
 <h1 align="center">LS Tuner Retail</h1>
 <p align="center"><b>Tune your LS in the garage. One-time price. No per-vehicle credits.</b></p>
-<p align="center">Gen III (P01/P59), Gen IV E38 and E67 tune editing with checksum-verified export.<br><b>New: in-app read and calibration flashing for the GM P59, <a href="#bench-verified-on-a-gen-3-pcm">bench-verified on a real PCM</a>.</b><br>Datalogs, an offline assistant and your own manuals library.<br>Sold by FPHOLDINGS LLC.</p>
+<p align="center">Gen III (P01/P59), Gen IV E38 and E67 tune editing with checksum-verified export.<br><b>New: in-app reading and flashing for the GM P59, P01, E38 and E67. The P59 calibration write is <a href="#bench-verified-on-a-gen-3-pcm">bench-verified on a real PCM</a>; the others are on but not bench-tested yet, so you flash them at your own risk.</b><br>Datalogs, an offline assistant and your own manuals library.<br>Sold by FPHOLDINGS LLC.</p>
 
 <p align="center"><a href="https://ls-tuner.matt-fosheeholdings.workers.dev/"><b>Website: ls-tuner.matt-fosheeholdings.workers.dev/</b></a></p>
 
@@ -12,11 +12,11 @@
 
 ## Download
 
-- **Retail zip:** [LS-Tuner-Retail-ea3877e-src.zip](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip) (about 520 KB)
-- **SHA-256:** `209041765c7545971385614069f413620824b7091a250fad482fd3a6a5476f1a`
+- **Retail zip:** [LS-Tuner-Retail-f08717c-src.zip](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip) (about 520 KB)
+- **SHA-256:** `2d31dae360d90ee23c5b1e2f2352038b1a91b997ba0b58cc26eb4cf0c4e31cfd`
 - **Bench harness guide (PDF, also inside the zip):** [bench-harness-guide.pdf](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/bench-harness-guide.pdf)
 
-Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Retail-ea3877e-src.zip -Algorithm SHA256`
+Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Retail-f08717c-src.zip -Algorithm SHA256`
 
 ## Install (Windows)
 
@@ -38,8 +38,8 @@ In-app flashing was tested on a real GM P59 PCM (LM7 / 2005 Silverado), OS 12587
 ![Step 3: read-back after a key cycle matches the written file exactly](https://ls-tuner.matt-fosheeholdings.workers.dev/img/bench-3-readback-match.png)
 *3. Read-back. After a key cycle, a fresh full read (SHA-256 7b60e173...) matches the written file byte for byte, so the app reports nothing left to write.*
 
-**Enabled in this release:** GM P59 (Gen III, 2003-2006): full read (backup) and calibration-only write, with an OBDX Pro on J1850 VPW and an activated license.
-**Not bench-verified yet, so turned off in the app:** P01 (Gen III, 512 KiB), E38 and E67 (Gen IV), and full operating-system writes on any module. Each one turns on as a free update after it passes its own bench test.
+**Bench-verified:** GM P59 (Gen III, 2003-2006): full read (backup) and calibration-only write, with an OBDX Pro on J1850 VPW and an activated license.
+**Enabled, but not bench-tested yet - your own risk:** P01 (Gen III, 512 KiB), E38 and E67 (Gen IV), and full operating-system writes on any module. LS Tuner shows a risk warning you have to accept before it writes to any of these. A failed flash can leave a PCM/ECM unable to start, so make a full read (backup) first and keep it. Each one will be marked bench-verified here once it has passed its own bench test.
 
 ### A note from Matt
 
@@ -47,7 +47,7 @@ I'm sorry in-app flashing took longer to get to you than I said it would. During
 
 So we didn't patch around it. We found the cause, fixed it properly, made the app stop cleanly if a PCM ever refuses the upload again, added tests so it can't sneak back in, and then ran the whole test again from the start: read, write, read back. A PCM flasher has to be right every single time, and I wasn't going to ship it until it was.
 
-Thanks for your patience. P01 and Gen IV are next, and they'll go through the same bench test before they're turned on.
+Thanks for your patience. Flashing for P01, E38 and E67 and full operating-system writes is switched on too, but those haven't been through this same bench test yet. They're your call and your risk: the app asks you to accept that before it writes, and I'll mark each one bench-verified here as it passes.
 
 - Matt, FPHOLDINGS LLC
 
@@ -75,7 +75,7 @@ Thanks for your patience. P01 and Gen IV are next, and they'll go through the sa
 
 ## What you get
 
-- **In-app reading and flashing for the GM P59.** Read a full backup and write calibration-only changes from the Read / Flash tab, with every written sector checked against the module's CRC. [Bench-verified](#bench-verified-on-a-gen-3-pcm) on a real PCM. Other modules are not enabled until they pass a bench test.
+- **In-app reading and flashing for the GM P59, P01, E38 and E67.** Read a full backup and write calibration-only or full (operating system) changes from the Read / Flash tab, with every written sector checked against the module's CRC. The P59 read and calibration write are [bench-verified](#bench-verified-on-a-gen-3-pcm) on a real PCM. The other modules and full writes are enabled but not bench-tested yet: the app makes you accept a risk warning first, and you use them at your own risk.
 - **Gen III (P01/P59), E38 and E67 tune editing.** Open tunes and datalogs, browse tables in grid and 3D, and stage changes for your approval. Exports always create a new file and keep a backup of the original.
 - **Checksum-verified export.** Correct segment checksums are written on export, and a Verify Checksums tool checks any P01/P59, E38 or E67 .bin. No outside checksum tool.
 - **TunerPro XDF export and import.** Generate XDF from BIN, Import XDF, Export XDF. On E38/E67 the export is *auto-found, unverified*: tables carry an [UNVERIFIED] label until you confirm them with the gated "Mark verified" step. TunerPro will not fix E38/E67/P59 checksums, so run the edited BIN through LS Tuner's checksum fix before flashing.
@@ -100,8 +100,8 @@ Thanks for your patience. P01 and Gen IV are next, and they'll go through the sa
 - Tune editing and export need no adapter at all.
 - Live data and trouble codes (Gen III only) need a compatible OBDX-family J1850 VPW interface. Generic ELM327/STN clones, J2534 and Wi-Fi adapters aren't supported.
 - **Adapter support:** live data currently works on Gen III with OBDX adapters only. We are looking into support for more adapters and cables (dongles).
-- **In-app flashing:** the GM P59 (Gen III) full read and calibration-only write are bench-verified and enabled, with an OBDX Pro on J1850 VPW. P01, E38 and E67, and full operating-system writes, are not bench-verified yet and stay off in the app until they pass. For those, write the exported file with the tool you already use.
-- Gen IV (E38/E67): editing and checksum-verified export. Gen IV live logging and in-app flashing are off in this release.
+- **In-app flashing:** enabled for the GM P59, P01 (Gen III, J1850 VPW with an OBDX Pro) and E38 and E67 (Gen IV), including full operating-system writes. The P59 full read and calibration-only write are bench-verified. P01, E38 and E67, and full writes on any module, are enabled but not bench-tested yet and are used at your own risk (the app shows a risk warning you must accept before each of those writes). If you would rather not, you can still write the exported file with the tool you already use.
+- Gen IV (E38/E67): editing, checksum-verified export and in-app reading and flashing (not bench-tested yet, at your own risk). Gen IV live logging is not in this release.
 - LS Tuner is software only; you supply or build the interface hardware. See `docs/supported-interfaces.md` in the zip.
 
 ## Demo mode and licensing
@@ -113,7 +113,7 @@ Until you enter a key, Retail runs in demo mode: view tunes and logs, stage chan
 **Is there a per-vehicle credit?** No. One key, one price.
 **Does the assistant need internet or an API key?** No. It runs locally.
 **Will my cheap ELM327 dongle work?** No, see Compatibility.
-**Can I flash my PCM from LS Tuner Retail?** Yes, on a GM P59 (Gen III, 2003-2006). From the Read / Flash tab you read a full backup first, then write a calibration-only change, with an OBDX Pro and an activated license. It was [bench-verified on a real P59](#bench-verified-on-a-gen-3-pcm): read, calibration write, and a read-back that matched exactly. P01, E38 and E67, and full operating-system writes, are not bench-verified yet and stay off until they pass a bench test; they will arrive as free updates. Until then, write exported files for those modules with the tool you already use. Tuning and flashing are done at your own risk; see [Disclaimer and Limitation of Liability](#disclaimer-and-limitation-of-liability).
+**Can I flash my PCM from LS Tuner Retail?** Yes. Flashing is enabled for the GM P59 and P01 (Gen III) and the E38 and E67 (Gen IV), including full operating-system writes, with an activated license and a compatible adapter. You read a full backup first, then write. The **P59 read and calibration write are [bench-verified on a real P59](#bench-verified-on-a-gen-3-pcm)**: read, calibration write, and a read-back that matched exactly. **P01, E38, E67 and full operating-system writes are enabled but not bench-tested yet.** Before any of those writes the app shows a risk warning you must accept: a failed flash can leave the PCM/ECM unable to start, so make a full backup first and use it entirely at your own risk. Tuning and flashing are done at your own risk; see [Disclaimer and Limitation of Liability](#disclaimer-and-limitation-of-liability).
 **Why did flashing take longer than planned?** A bug turned up during bench testing and we fixed it properly before release. See [A note from Matt](#a-note-from-matt).
 
 ## Disclaimer and Limitation of Liability
