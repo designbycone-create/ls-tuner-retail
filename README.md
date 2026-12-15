@@ -1,6 +1,6 @@
 <h1 align="center">LS Tuner Retail</h1>
 <p align="center"><b>Tune your LS in the garage. One-time price. No per-vehicle credits.</b></p>
-<p align="center">Gen III (P01/P59), Gen IV E38 and E67 tune editing with checksum-verified export.<br><b>New: in-app reading and flashing for the GM P59, P01, E38 and E67. The P59 calibration write is <a href="#bench-verified-on-a-gen-3-pcm">bench-verified on a real PCM</a>; the others are on but not bench-tested yet, so you flash them at your own risk.</b><br>Datalogs, an offline assistant and your own manuals library.<br>Sold by FPHOLDINGS LLC.</p>
+<p align="center">Gen III (P01/P59), Gen IV E38 and E67 live datalogging, tune editing and checksum-verified export.<br><b>New: in-app reading and flashing for the GM P59, P01, E38 and E67. The P59 calibration write is <a href="#bench-verified-on-a-gen-3-pcm">bench-verified on a real PCM</a>; the others are on but not bench-tested yet, so you flash them at your own risk.</b><br>Datalogs, an offline assistant and your own manuals library.<br>Sold by FPHOLDINGS LLC.</p>
 
 <p align="center"><a href="https://ls-tuner.matt-fosheeholdings.workers.dev/"><b>Website: ls-tuner.matt-fosheeholdings.workers.dev/</b></a></p>
 
@@ -12,11 +12,11 @@
 
 ## Download
 
-- **Retail zip:** [LS-Tuner-Retail-f08717c-src.zip](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip) (about 520 KB)
-- **SHA-256:** `2d31dae360d90ee23c5b1e2f2352038b1a91b997ba0b58cc26eb4cf0c4e31cfd`
+- **Retail zip:** [LS-Tuner-Retail-6339ab8-src.zip](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip) (about 545 KB)
+- **SHA-256:** `cda8ab977fa849e4af071ba17c9f2a84b7006111a2ae36e087f965cee3fa80f7`
 - **Bench harness guide (PDF, also inside the zip):** [bench-harness-guide.pdf](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/bench-harness-guide.pdf)
 
-Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Retail-f08717c-src.zip -Algorithm SHA256`
+Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Retail-6339ab8-src.zip -Algorithm SHA256`
 
 ## Install (Windows)
 
@@ -79,7 +79,8 @@ Thanks for your patience. Flashing for P01, E38 and E67 and full operating-syste
 - **Gen III (P01/P59), E38 and E67 tune editing.** Open tunes and datalogs, browse tables in grid and 3D, and stage changes for your approval. Exports always create a new file and keep a backup of the original.
 - **Checksum-verified export.** Correct segment checksums are written on export, and a Verify Checksums tool checks any P01/P59, E38 or E67 .bin. No outside checksum tool.
 - **TunerPro XDF export and import.** Generate XDF from BIN, Import XDF, Export XDF. On E38/E67 the export is *auto-found, unverified*: tables carry an [UNVERIFIED] label until you confirm them with the gated "Mark verified" step. TunerPro will not fix E38/E67/P59 checksums, so run the edited BIN through LS Tuner's checksum fix before flashing.
-- **Live data and trouble codes (Gen III only)** with a compatible OBDX-family J1850 VPW interface, including freeze frame and a confirmed code clear.
+- **Live datalogging and trouble codes for Gen III and Gen IV.** Gen III (P01/P59) over J1850 VPW and Gen IV E38/E67 over HS-CAN (GMLAN) with an OBDX-family interface: gauges, charts, histograms, freeze frame and a confirmed code clear. On E38/E67 LS Tuner streams with fast dynamic packets ($2C/$AA) and switches to standard polling on its own if an ECM does not support them; channels an ECM does not have are greyed out automatically. Gen IV live logging is newly added.
+- **Log-based tuning on both generations.** MAF and VE corrections from your fuel trims, spark/knock review and calculated VE from your logs, staged for your approval.
 - **Offline assistant.** No account, no API key, no credits. Answers from your tune, logs and manuals.
 - **Optional one-click AI setup.** The assistant works offline from the start. For smarter answers, click **Set up AI** in the Assistant tab: it picks a model that fits your PC, then downloads (about 1-5 GB, once), installs and starts it for you. Nothing downloads until you click.
 - **Manuals library.** Add PDF, TXT or MD files, or link a folder. Search with page citations.
@@ -98,10 +99,10 @@ Thanks for your patience. Flashing for P01, E38 and E67 and full operating-syste
 ## Compatibility
 
 - Tune editing and export need no adapter at all.
-- Live data and trouble codes (Gen III only) need a compatible OBDX-family J1850 VPW interface. Generic ELM327/STN clones, J2534 and Wi-Fi adapters aren't supported.
-- **Adapter support:** live data currently works on Gen III with OBDX adapters only. We are looking into support for more adapters and cables (dongles).
+- Live data and trouble codes need a compatible OBDX-family interface: J1850 VPW for Gen III, HS-CAN (GMLAN) for Gen IV E38/E67. Generic ELM327/STN clones, J2534 and Wi-Fi adapters aren't supported.
+- **Adapter support:** live data works on Gen III and Gen IV with OBDX adapters. We are looking into support for more adapters and cables (dongles).
 - **In-app flashing:** enabled for the GM P59, P01 (Gen III, J1850 VPW with an OBDX Pro) and E38 and E67 (Gen IV), including full operating-system writes. The P59 full read and calibration-only write are bench-verified. P01, E38 and E67, and full writes on any module, are enabled but not bench-tested yet and are used at your own risk (the app shows a risk warning you must accept before each of those writes). If you would rather not, you can still write the exported file with the tool you already use.
-- Gen IV (E38/E67): editing, checksum-verified export and in-app reading and flashing (not bench-tested yet, at your own risk). Gen IV live logging is not in this release.
+- Gen IV (E38/E67): live datalogging and trouble codes, log-based tuning, editing, checksum-verified export and in-app reading and flashing (flashing not bench-tested yet, at your own risk).
 - LS Tuner is software only; you supply or build the interface hardware. See `docs/supported-interfaces.md` in the zip.
 
 ## Demo mode and licensing
