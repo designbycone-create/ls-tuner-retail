@@ -12,11 +12,11 @@
 
 ## Download
 
-- **Retail zip:** [LS-Tuner-Retail-6339ab8-src.zip](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip) (about 545 KB)
-- **SHA-256:** `cda8ab977fa849e4af071ba17c9f2a84b7006111a2ae36e087f965cee3fa80f7`
+- **Retail zip:** [LS-Tuner-Retail-518303f-src.zip](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/retail.zip) (about 545 KB)
+- **SHA-256:** `98999473573f34f1a52f0789f2b68fc6bdcc5635788b241b868c14d2bb6daafa`
 - **Bench harness guide (PDF, also inside the zip):** [bench-harness-guide.pdf](https://ls-tuner-licensing.matt-fosheeholdings.workers.dev/download/bench-harness-guide.pdf)
 
-Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Retail-6339ab8-src.zip -Algorithm SHA256`
+Verify the zip before you run it (Windows PowerShell): `Get-FileHash LS-Tuner-Retail-518303f-src.zip -Algorithm SHA256`
 
 ## Install (Windows)
 
@@ -79,7 +79,7 @@ Thanks for your patience. Flashing for P01, E38 and E67 and full operating-syste
 - **Gen III (P01/P59), E38 and E67 tune editing.** Open tunes and datalogs, browse tables in grid and 3D, and stage changes for your approval. Exports always create a new file and keep a backup of the original.
 - **Checksum-verified export.** Correct segment checksums are written on export, and a Verify Checksums tool checks any P01/P59, E38 or E67 .bin. No outside checksum tool.
 - **TunerPro XDF export and import.** Generate XDF from BIN, Import XDF, Export XDF. On E38/E67 the export is *auto-found, unverified*: tables carry an [UNVERIFIED] label until you confirm them with the gated "Mark verified" step. TunerPro will not fix E38/E67/P59 checksums, so run the edited BIN through LS Tuner's checksum fix before flashing.
-- **Live datalogging and trouble codes for Gen III and Gen IV.** Gen III (P01/P59) over J1850 VPW and Gen IV E38/E67 over HS-CAN (GMLAN) with an OBDX-family interface: gauges, charts, histograms, freeze frame and a confirmed code clear. On E38/E67 LS Tuner streams with fast dynamic packets ($2C/$AA) and switches to standard polling on its own if an ECM does not support them; channels an ECM does not have are greyed out automatically. Gen IV live logging is newly added.
+- **Live datalogging and trouble codes for Gen III and Gen IV.** Gen III (P01/P59) over J1850 VPW and Gen IV E38/E67 over HS-CAN (GMLAN) with an OBDX-family interface: gauges, charts, histograms, freeze frame and a confirmed code clear. On E38/E67 LS Tuner streams with fast dynamic packets ($2C/$AA) and switches to standard polling on its own if an ECM does not support them; channels an ECM does not have are greyed out automatically. Gen IV live logging is newly added. On E38/E67 LS Tuner also finds the Virtual VE zones and coefficients in the bin automatically (no XDF needed) and applies fuel-trim VE corrections to them.
 - **Log-based tuning on both generations.** MAF and VE corrections from your fuel trims, spark/knock review and calculated VE from your logs, staged for your approval.
 - **Offline assistant.** No account, no API key, no credits. Answers from your tune, logs and manuals.
 - **Optional one-click AI setup.** The assistant works offline from the start. For smarter answers, click **Set up AI** in the Assistant tab: it picks a model that fits your PC, then downloads (about 1-5 GB, once), installs and starts it for you. Nothing downloads until you click.
